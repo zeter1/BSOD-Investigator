@@ -2,6 +2,8 @@
 
 # BSOD Investigator
 
+**ZeTer** · [Portfolio](https://github.com/zeter1/zeter1) · [Website](https://dkoles.com/) · [Releases (check status)](https://github.com/zeter1/BSOD-Investigator/releases) · [Changelog](CHANGELOG.md)
+
 **BSOD Investigator** is a Windows diagnostic application for investigating Blue Screen of Death (BSOD) failures. It analyzes memory dumps through Microsoft CDB/WinDbg and correlates the results with Windows Event Log data, driver metadata, and previous crash history.
 
 The project is designed as an engineering diagnostic tool rather than a single-signal guesser: it combines multiple evidence sources, estimates confidence, and preserves technical context for further analysis.
