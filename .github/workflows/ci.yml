@@ -29,8 +29,22 @@ jobs:
       - name: Compile source
         run: python -m py_compile bsod_investigator.py
 
-      - name: Run built-in self-test
-        run: python bsod_investigator.py --self-test
+      - name: Install coverage tool
+        run: python -m pip install "coverage==7.13.4"
+
+      - name: Run built-in self-test with coverage
+        run: python -m coverage run --source=. bsod_investigator.py --self-test
+
+      - name: Generate Cobertura report
+        run: python -m coverage xml --include="bsod_investigator.py"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zeter-coverage
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 30
 
   package-windows:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[package]'))
