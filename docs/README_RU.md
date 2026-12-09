@@ -61,7 +61,7 @@ py -3 bsod_investigator.py --self-test
 
 Self-test проверяет ключевые сценарии парсинга и scoring, восстановление кодировки Event Log, WER-корреляцию, crash fingerprint, дедупликацию одного падения, repair legacy-истории и telemetry quality.
 
-GitHub Actions измеряет покрытие строк `bsod_investigator.py` этим self-test. После успешной проверки отчёт Cobertura `coverage.xml` доступен в артефакте `zeter-coverage` на странице запуска. Для покрытия `main` выбирайте запуск события `push` с нужным SHA коммита. Проверка CDB и интерфейса требует запуска на Windows.
+GitHub Actions измеряет покрытие строк и ветвей `bsod_investigator.py` этим self-test. После успешной проверки отчёт Cobertura `coverage.xml` доступен в артефакте `zeter-coverage` на странице запуска. Для покрытия `main` выбирайте запуск события `push` с нужным SHA коммита. Проверка CDB и интерфейса требует запуска на Windows.
 
 ## Сборка EXE
 
