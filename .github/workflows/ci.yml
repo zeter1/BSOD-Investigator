@@ -33,7 +33,7 @@ jobs:
         run: python -m pip install "coverage==7.13.4"
 
       - name: Run built-in self-test with coverage
-        run: python -m coverage run --source=. bsod_investigator.py --self-test
+        run: python -m coverage run --branch --source=. bsod_investigator.py --self-test
 
       - name: Generate Cobertura report
         run: python -m coverage xml --include="bsod_investigator.py"
