@@ -1,4 +1,10 @@
-# Changelog
+# История изменений BSOD-Investigator
+
+<!-- changelog-contract:v1 -->
+
+Единственный журнал проекта. Старые сведения описывают свою версию. [Правила будущих записей](docs/CHANGELOG_GUIDE.md) · [Первоначальный текст](https://github.com/zeter1/BSOD-Investigator/blob/23057d2c75a147b5d3fc80d22a1a4a1fbb263a18/CHANGELOG.md).
+
+**Крупные этапы развития:** Версии 1.2–1.6 развивают диагностические архивы, управляемое выполнение CDB, качество доказательств, хронологию аварий и сохранение истории SQLite. Точная дата отдельных ранних версий в журнале не была указана. Октябрь–декабрь: пользовательские инструкции и проверка покрытия.
 
 ### 2026-12-09T12:03:06+03:00 - Покрытие тестами в GitHub Actions
 
@@ -15,9 +21,9 @@
 
 ### 2026-10-11T12:17:36+03:00 — Понятный старт для пользователей Windows
 
-- Changed: русская и английская README теперь показывают готовые Windows-файлы, статус Prerelease, шаги скачивания и запуска, дополнительные требования и отдельную установку из исходников.
-- Added: минимальные правила разработки AGENTS.md со ссылками на существующий обзор и владельцев проверки.
-- Verification: проверены имена файлов по опубликованным release-данным, требования по упаковочным инструкциям, относительные ссылки по Git tree и whitespace через git diff --check. Программы и EXE не запускались.
+- Изменено: русская и английская README теперь показывают готовые Windows-файлы, статус Prerelease, шаги скачивания и запуска, дополнительные требования и отдельную установку из исходников.
+- Добавлено: минимальные правила разработки AGENTS.md со ссылками на существующий обзор и владельцев проверки.
+- Проверка: проверены имена файлов по опубликованным release-данным, требования по упаковочным инструкциям, относительные ссылки по Git tree и whitespace через git diff --check. Программы и EXE не запускались.
 
 ### 2026-10-11T10:41:42+03:00 — Контакты разработчика в README
 
@@ -25,59 +31,50 @@
 
 ## 1.6.0
 
-- Added automatic migration/repair of legacy SQLite crash history without deleting previous analyses.
-- Added `crash_history_state` and explicit legacy record statuses.
-- Ambiguous legacy `MEMORY.DMP` / Minidump records no longer increase repeat confidence.
-- Added manual history repair from the History tab.
-- Added `history_repair.json` to AI crash logs and support ZIPs.
-- Added driver metadata fallback through OEM INF, `Win32_PnPSignedDriver` and `Get-WindowsDriver`.
-- Added provider, INF and device metadata to suspects.
-- Improved vendor classification when PE `CompanyName` is empty.
-- Fixed duplicate CDB stage markers in timing logs.
-- Separated culprit confidence from telemetry quality.
-- Expanded regression self-tests for migration, deduplication and provider classification.
+**Пользовательский результат:** старая история синих экранов восстанавливается без уничтожения предыдущих анализов; неоднозначные старые записи не должны искусственно повышать уверенность в виновнике.
+
+- Добавлены автоматическая миграция и восстановление SQLite, поле `crash_history_state` и явные статусы старых записей.
+- Неоднозначные старые `MEMORY.DMP`/Minidump не повышают уверенность в повторении ошибки. Вкладка истории позволяет запустить восстановление вручную.
+- `history_repair.json` включён в журналы анализа и ZIP для поддержки.
+- Добавлен резервный поиск метаданных драйверов через OEM INF, `Win32_PnPSignedDriver` и `Get-WindowsDriver`; у кандидатов сохраняются поставщик, INF и устройство.
+- Улучшена классификация поставщика, если в PE пустое `CompanyName`. Убраны повторные маркеры стадий CDB из журналов времени.
+- Уверенность в виновнике отделена от качества телеметрии. Расширены регрессионные самопроверки миграции, удаления дубликатов и классификации поставщиков.
 
 ## 1.5.0
 
-- Forced UTF-8 for PowerShell/Event Log collection and added repair for older CP866/CP1251 mojibake.
-- Added event timeline classification relative to the real crash time.
-- Added Dump Health using `volmgr` 161/162 and WER 1001.
-- Added WER 1019 driver correlation as weak corroborating evidence.
-- Added `BUGCHECK_P1..P4`, `FAILURE_ID_HASH` and crash fingerprints.
-- Added deduplication of `MEMORY.DMP` + Minidump belonging to one crash.
-- Added a pre-crash ring buffer with lightweight and extended snapshots.
-- Separated historically BSOD-related drivers from the general third-party inventory.
-- Added `event_timeline.json`, `dump_health.json` and `precrash_timeline.json` to AI logs.
-- Expanded regression self-tests.
+**Пользовательский результат:** хронология перед сбоем и состояние дампа становятся понятнее; два файла одного сбоя не считаются двумя независимыми авариями.
+
+- Для PowerShell и Event Log принудительно используется UTF-8, добавлено исправление старой повреждённой кодировки CP866/CP1251.
+- События классифицируются относительно реального времени сбоя. Dump Health использует `volmgr` 161/162 и WER 1001; WER 1019 используется как слабое дополнительное свидетельство связи с драйвером.
+- Добавлены `BUGCHECK_P1..P4`, `FAILURE_ID_HASH` и отпечатки аварий; объединяются `MEMORY.DMP` и Minidump одного сбоя.
+- Добавлен циклический буфер снимков перед аварией (лёгкие и расширенные). Драйверы, исторически связанные с BSOD, отделены от общего списка сторонних драйверов.
+- В отчёты для ИИ входят `event_timeline.json`, `dump_health.json`, `precrash_timeline.json`. Расширены регрессионные самопроверки.
 
 ## 1.4.0
 
-- Removed noisy full-module CDB enumeration from culprit scoring.
-- Stopped treating merely loaded `.sys` modules as evidence of fault.
-- Corrected classification of third-party drivers signed by Microsoft/WHQL.
-- Added faulting-module extraction and improved stack, symbol and failure-bucket parsing.
-- Added crash timestamp extraction and time-aligned Windows Event Log collection.
-- Limited repeat scoring to independent crashes with direct evidence.
-- Added targeted metadata lookup only for evidence-backed candidates.
-- Improved CDB shutdown and symbol warning diagnostics.
-- Made Minidump the preferred interactive target when `MEMORY.DMP` appears to be the same crash.
+**Пользовательский результат:** анализ не обвиняет драйвер только за то, что он был загружен в памяти; повторяемость учитывается только для независимых аварий с прямыми доказательствами.
+
+- Шумное перечисление всех модулей CDB удалено из расчёта уверенности. Сам факт загрузки `.sys` не является доказательством вины.
+- Исправлена классификация сторонних драйверов с подписью Microsoft/WHQL.
+- Улучшены извлечение аварийного модуля и разбор стека, символов, failure bucket; извлекается время аварии, журнал Windows привязан к нему.
+- Оценка повторяемости ограничена независимыми сбоями с прямыми доказательствами; метаданные запрашиваются только для кандидатов, подкреплённых данными.
+- Улучшены завершение CDB и диагностика предупреждений символов. Если `MEMORY.DMP` относится к тому же сбою, для интерактивного анализа предпочтителен Minidump.
 
 ## 1.3.0
 
-- Reworked CDB execution around `subprocess.Popen` with live stdout/stderr streaming.
-- Added CDB stages, heartbeat, timing and per-session AI-friendly logs.
-- Added analysis cancellation and protection against parallel analyses.
-- Added a shared analyzer lock for manual and background analysis.
-- Added configurable CDB timeout.
-- Added latest CDB session context to application error logs.
+**Пользовательский результат:** можно наблюдать ход CDB и отменять затянувшийся анализ, не запуская параллельные конфликтующие процессы.
+
+- CDB выполняется через `subprocess.Popen` с потоковой передачей stdout/stderr. Добавлены стадии, сигнал активности, время и отдельный журнал сессии для ИИ.
+- Добавлена отмена анализа, защита от параллельных операций и общая блокировка ручного/фонового анализа.
+- Тайм-аут CDB настраивается; контекст последней сессии включается в журнал ошибок.
 
 ## 1.2.0
 
-- Added AI-friendly structured problem logging.
-- Added JSON + Markdown bundles for application errors and BSOD analyses.
-- Added source excerpts/snapshots for program errors.
-- Added telemetry self-assessment and scoring-model export.
-- Added manual diagnostic snapshots and one-click support ZIP creation.
-- Improved CDB discovery.
-- Added automatic UAC elevation for protected Minidump access.
-- Switched autorun to elevated Windows Task Scheduler instead of the legacy Run key.
+**Пользовательский результат:** отчёт о сбое можно собрать в один архив и передать для анализа, не выдавая телеметрию за доказательство причины.
+
+- Добавлены структурированные журналы, JSON/Markdown-пакеты ошибок приложения и анализа BSOD, выдержки/снимки исходников при программных ошибках.
+- Добавлены самооценка качества телеметрии и экспорт модели оценки, ручные диагностические снимки и создание ZIP поддержки одним действием.
+- Улучшен поиск CDB; добавлено автоматическое повышение прав через UAC для защищённых Minidump.
+- Автозапуск переведён со старого ключа Run на Windows Task Scheduler с повышенными правами.
+
+Результаты проверок перечислены согласно первоначальным записям. Повторный анализ реальных дампов в рамках редактирования журнала не выполнялся.

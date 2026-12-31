@@ -1,0 +1,24 @@
+name: Changelog contract
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate changelog
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [[ ! "$BASE" =~ ^0+$ ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+            python3 tools/check_changelog_contract.py --base "$BASE"
+          else
+            python3 tools/check_changelog_contract.py
+          fi
